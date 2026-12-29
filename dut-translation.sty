@@ -1,0 +1,88 @@
+\NeedsTeXFormat{LaTeX2e}[2021-06-01]
+\ProvidesPackage{dut-translation}[2026/12/29 DUT undergraduate translation]
+\RequirePackage{iftex}
+\RequireXeTeX
+\RequirePackage[a4paper,top=35mm,bottom=25mm,left=25mm,right=25mm,
+  headheight=15bp,headsep=13.34646bp,footskip=14.17323bp]{geometry}
+\RequirePackage{amsmath,amssymb,graphicx,pdfpages}
+\RequirePackage{xeCJK}
+\newif\ifsample
+\newif\ifDUTtext
+\input{fonts/settings.tex}
+\xeCJKsetup{PunctStyle=plain,CJKglue={\hskip 0pt plus .07em minus .03em},CJKecglue={\hskip .25em plus .05em minus .125em}}
+\pagestyle{empty}
+\raggedbottom
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+% Word 的 1 磅对应 1 bp。12 磅宋体的单倍行高约 15.56 磅。
+\newcommand{\DUTSize}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\renewcommand{\normalsize}{%
+  \DUTSize{12}{19.45}%
+  \abovedisplayskip=6bp plus 2bp minus 2bp
+  \belowdisplayskip=\abovedisplayskip
+  \abovedisplayshortskip=0bp plus 2bp
+  \belowdisplayshortskip=4bp plus 2bp}
+\AtBeginDocument{\normalsize\parindent=24bp\parskip=0pt\topskip=13.9bp
+  \lineskiplimit=0pt\lineskip=1bp\emergencystretch=1em}
+
+% 只对封面、页眉页脚按页面坐标定位。正文按自然段流式排版。
+\newcommand{\DUTPlace}[3]{%
+  \put(\LenToUnit{#1},\LenToUnit{-#2}){\makebox[0pt][l]{#3}}}
+\newcommand{\DUTCenter}[2]{%
+  \DUTPlace{25mm}{#1}{\makebox[\textwidth][c]{#2}}}
+\newcommand{\DUTField}[4]{%
+  \DUTPlace{#1bp}{#2bp}{\DUTSize{12}{23.34}%
+    \makebox[66bp][s]{#3}：%
+    \rlap{\raisebox{-2.14bp}{\rule{138bp}{.84bp}}}%
+    \makebox[138bp][c]{#4}}}
+\newcommand{\DUTCoverBlock}{%
+  \normalfont
+  \DUTCenter{150.1bp}{\DUTSize{18}{29.1}\bfseries
+    \makebox[316.4bp][s]{大\hfill 连\hfill 理\hfill 工\hfill 大\hfill 学\hfill 本\hfill 科\hfill 外\hfill 文\hfill 翻\hfill 译}}%
+  \DUTCenter{220.1bp}{%
+    \parbox[t]{\textwidth}{\centering
+      {\DUTSize{22}{35.5}\bfseries\ChineseTitle\par}%
+      {\DUTSize{16}{28.7}\bfseries\EnglishTitle\par}}}%
+  \DUTField{185.09}{573.8}{学\hfill 院}{\College}%
+  \DUTField{185.33}{597.1}{专\hfill 业}{\Major}%
+  \DUTField{185.33}{620.5}{学\hfill 生\hfill 姓\hfill 名}{\StudentName}%
+  \DUTField{185.09}{643.8}{学\hfill 号}{\StudentID}%
+  \DUTField{185.09}{667.2}{指\hfill 导\hfill 教\hfill 师}{\Supervisor}%
+  \DUTField{185.09}{690.5}{完\hfill 成\hfill 日\hfill 期}{\CompletionDate}%
+  \DUTCenter{735.8bp}{\DUTSize{12}{22.6}大连理工大学}%
+  \DUTCenter{758.4bp}{\DUTSchoolFont\DUTSize{12}{22.6}Dalian University of Technology}}
+\newcommand{\MakeDUTCover}{%
+  \AddToHookNext{shipout/foreground}{\DUTCoverBlock}%
+  \null\clearpage}
+
+% 横线取自 Word 页眉边框。页眉距上缘 25 mm，页脚距下缘 20 mm。
+\newsavebox{\DUTHeadBox}
+\AddToHook{shipout/foreground}{%
+  \ifDUTtext
+    \normalfont
+    \sbox{\DUTHeadBox}{\DUTSize{10.5}{14.6}\xeCJKsetup{CJKglue={\hskip-.5bp}}\bfseries\RunningTitle}%
+    \DUTCenter{\dimexpr25mm+10.63bp\relax}{%
+      \ifdim\wd\DUTHeadBox>\textwidth
+        \resizebox{\textwidth}{!}{\usebox{\DUTHeadBox}}%
+      \else\usebox{\DUTHeadBox}\fi}%
+    \DUTCenter{\dimexpr25mm+15.31bp\relax}{%
+      \rule{\dimexpr\textwidth+2.88bp\relax}{.72bp}}%
+    \DUTCenter{\dimexpr\paperheight-20mm-2.3bp\relax}{%
+      \DUTSchoolFont\DUTSize{9}{11}\hbox{\XeTeXglyph\XeTeXcharglyph"2013\relax\thepage\XeTeXglyph\XeTeXcharglyph"2013\relax}}%
+  \fi}
+
+\newcommand{\StartTranslation}[3]{%
+  \clearpage\pagenumbering{arabic}\DUTtexttrue
+  \topskip=33.2bp
+  \begingroup\centering
+    {\DUTSize{16}{25.9}\bfseries #1\par}%
+    {\DUTSize{15}{24}#2\par}%
+    {\DUTSize{14}{22.7}#3\par}%
+  \endgroup
+  \topskip=13.9bp\vskip 1.2bp}
+\newcommand{\DUTAbstract}[1]{\par\noindent 摘要：#1\par}
+\newcommand{\DUTKeywords}[1]{\par\noindent{\DUTHei\bfseries 关键词：#1}\par}
+\newcommand{\DUTBlankLine}{\par\vspace{\baselineskip}}
+\newcommand{\DUTHeading}[1]{\par\penalty-100\noindent{\bfseries #1}\par\nobreak}
+\newcommand{\DUTOmitted}[1]{\DUTBlankLine{\centering #1\par}}
+\newcommand{\DUTOmissionNote}{\DUTBlankLine 致谢及参考文献已略(见原文)。\par}

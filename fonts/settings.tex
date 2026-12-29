@@ -1,0 +1,35 @@
+% 优先使用本目录的字体文件，其次检测系统字体，最后回退到 TeX Live 字体。
+\IfFileExists{fonts/simsun.ttc}{%
+  \setCJKmainfont{simsun.ttc}[Path=fonts/,FontIndex=0,AutoFakeBold=2.5]
+}{\IfFontExistsTF{SimSun}{%
+  \setCJKmainfont{SimSun}[AutoFakeBold=2.5]
+}{%
+  \typeout{DUT font fallback: SimSun -> FandolSong}
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,Script=Default]
+}}
+\IfFileExists{fonts/simhei.ttf}{%
+  \newCJKfontfamily\DUTHei{simhei.ttf}[Path=fonts/,AutoFakeBold=2]
+}{\IfFontExistsTF{SimHei}{%
+  \newCJKfontfamily\DUTHei{SimHei}[AutoFakeBold=2]
+}{%
+  \typeout{DUT font fallback: SimHei -> FandolHei}
+  \newCJKfontfamily\DUTHei{FandolHei-Bold.otf}[BoldFont=FandolHei-Bold.otf,Script=Default]
+}}
+\newcommand{\DUTTimesFallback}{%
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+    \typeout{DUT font fallback: Times New Roman -> TeX Gyre Termes}
+    \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
+      ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]}}
+\IfFileExists{fonts/times.ttf}{%
+  \IfFileExists{fonts/timesbd.ttf}{%
+    \IfFileExists{fonts/timesi.ttf}{%
+      \setmainfont{times.ttf}[Path=fonts/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf]
+    }{\setmainfont{times.ttf}[Path=fonts/,BoldFont=timesbd.ttf,ItalicFeatures={FakeSlant=.2}]}%
+  }{\DUTTimesFallback}%
+}{\DUTTimesFallback}
+\IfFileExists{fonts/calibri.ttf}{%
+  \newfontfamily\DUTSchoolFont{calibri.ttf}[Path=fonts/]
+}{\IfFontExistsTF{Calibri}{\newfontfamily\DUTSchoolFont{Calibri}}{%
+  \typeout{DUT font fallback: Calibri -> TeX Gyre Heros}
+  \newfontfamily\DUTSchoolFont{texgyreheros-regular.otf}
+}}

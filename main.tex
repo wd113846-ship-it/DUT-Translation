@@ -1,0 +1,37 @@
+% !TeX program = xelatex
+% 保存为 UTF-8。Overleaf 的主文件选 main.tex，编译器选 XeLaTeX。
+\documentclass[a4paper,12pt,twoside]{article}
+\usepackage{dut-translation}
+
+% 【写作开关】第一次编译保留学校的三页样例。
+% 开始写作时，把下一行改为 \samplefalse 即可移除要求页和所有样例。
+\sampletrue
+
+% 【正式稿】中文题目只填一次，封面、译文首页和页眉会同步更新。
+\newcommand{\ChineseTitle}{外文的中文题目}
+\newcommand{\EnglishTitle}{The title of foreign language}
+\newcommand{\College}{}
+\newcommand{\Major}{}
+\newcommand{\StudentName}{}
+\newcommand{\StudentID}{}
+\newcommand{\Supervisor}{}
+\newcommand{\CompletionDate}{}
+
+% 原作者姓名保留外文，工作单位用中文。作者较多时可用 \\ 分行。
+\newcommand{\OriginalAuthors}{author}
+\newcommand{\AffiliationCN}{工作单位}
+% 页眉默认使用完整题目。如确需简称，可将下面的 \ChineseTitle 换成简称。
+\newcommand{\RunningTitle}{\ChineseTitle}
+
+\begin{document}
+\MakeDUTCover
+\ifsample
+  \input{requirements}
+  \input{sample}
+\else
+  % 上传外文原文并命名为 original.pdf 后，会自动插在封面和译文之间。
+  \IfFileExists{original.pdf}{\includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{original.pdf}}{}
+  \StartTranslation{\ChineseTitle}{\OriginalAuthors}{\AffiliationCN}
+  \input{translation}
+\fi
+\end{document}
