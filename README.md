@@ -1,5 +1,7 @@
 # 大连理工大学本科外文翻译
 
+## latex格式的大论文模板后续出
+
 ## 在 Overleaf 开始写作
 
 1. 新建项目时选择 Upload Project，上传完整 ZIP。在项目设置的 Compiler 中选择 **XeLaTeX**，主文件选根目录的 **main.tex**。首次编译应看到封面、外文翻译要求和译文示例，共三页。
